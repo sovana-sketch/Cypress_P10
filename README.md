@@ -74,7 +74,7 @@ Le projet compte 41 tests répartis dans 10 fichiers.
 
 37 tests passent. 4 tests échouent, et c'est voulu.
 
-Chacun de ces 4 tests prouve une anomalie du site. Ces anomalies sont décrites dans le bilan.
+Chacun de ces 4 tests prouve une anomalie du site. Ces anomalies sont décrites dans le bilan des tests, fourni à part avec le rendu du projet.
 
 | Fichier | Test | Anomalie prouvée |
 | --- | --- | --- |
@@ -86,6 +86,8 @@ Chacun de ces 4 tests prouve une anomalie du site. Ces anomalies sont décrites 
 Dans le code, ces tests portent la mention « anomalie connue ».
 
 Ils passeront au vert quand le site sera corrigé.
+
+Un autre test XSS, `Smoke_test/Smoke_test_xss.cy.ts`, passe : il vérifie que l'API refuse un texte à la place de la quantité lors de l'ajout au panier.
 
 ## 5. Lire le rapport
 
@@ -102,9 +104,9 @@ Ouvre ce fichier dans ton navigateur :
 Les tests sont dans `cypress/e2e`.
 
 - `Api_test` : les tests de l'API.
-- `Smoke_test` : les tests de base, pour vérifier que le site s'affiche.
+- `Smoke_test` : les tests de base, pour vérifier que le site s'affiche, plus un test de sécurité (XSS sur l'ajout au panier).
 - `login.cy.ts` : les tests de connexion.
-- `Cart.cy.ts` : le parcours d'achat, de la fiche produit au panier.
+- `Cart.cy.ts` : le parcours d'achat, de la fiche produit jusqu'à la commande, avec 1 produit, puis 100 produits.
 
 Les données de connexion sont dans `cypress/fixtures/user.json`.
 
