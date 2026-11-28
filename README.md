@@ -68,13 +68,13 @@ Tous les tests se lancent sans ouvrir de fenêtre.
 
 Les résultats s'affichent dans le terminal.
 
-## 4. Résultat attendu : 41 tests, dont 4 échouent volontairement
+## 4. Résultat attendu : 42 tests, dont 5 échouent volontairement
 
-Le projet compte 41 tests répartis dans 10 fichiers.
+Le projet compte 42 tests répartis dans 10 fichiers.
 
-37 tests passent. 4 tests échouent, et c'est voulu.
+37 tests passent. 5 tests échouent, et c'est voulu.
 
-Chacun de ces 4 tests prouve une anomalie du site. Ces anomalies sont décrites dans le bilan des tests, fourni à part avec le rendu du projet.
+Chacun de ces 5 tests prouve une anomalie du site. Ces anomalies sont décrites dans le bilan des tests, fourni à part avec le rendu du projet.
 
 | Fichier | Test | Anomalie prouvée |
 | --- | --- | --- |
@@ -82,6 +82,7 @@ Chacun de ces 4 tests prouve une anomalie du site. Ces anomalies sont décrites 
 | `Api_test/api_test_reviews.cy.ts` | Commentaire d'un avis | L'API renvoie intact un script injecté dans le commentaire (faille XSS). |
 | `Api_test/api_orders.cy.ts` | Prénom d'une commande | L'API renvoie intact un script injecté dans le prénom (faille XSS). |
 | `Api_test/api_orders.cy.ts` | Commande à quantité zéro | L'API accepte une commande avec une quantité à zéro. |
+| `Api_test/api_orders.cy.ts` | Ajout au panier d'un produit en rupture de stock | L'API accepte d'ajouter au panier un produit dont le stock est à zéro ou négatif. |
 
 Dans le code, ces tests portent la mention « anomalie connue ».
 

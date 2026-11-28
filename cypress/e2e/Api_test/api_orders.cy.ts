@@ -270,3 +270,56 @@ describe('API commande avec injection XSS dans le prénom', () => {
         });
     });
 });
+
+describe('API ajout au panier d\'un produit en rupture de stock', () => {
+    let token: string;
+    let orderLineId: number | undefined;
+
+    beforeEach(() => {
+        orderLineId = undefined;
+        cy.apiLogin().then((t) => {
+            token = t;
+        });
+    });
+
+    it('should refuse to add an out of stock product to the cart (anomalie connue)', () => {
+        cy.request('GET', 'http://localhost:8081/products').then((res) => {
+            expect(res.status).to.eq(200);
+            expect(res.body).to.be.an('array');
+
+            const product = res.body.find((p: any) => p.availableStock <= 0);
+            expect(product, 'un produit en rupture de stock').to.exist;
+
+            cy.log(`Produit : ${product.name} - stock : ${product.availableStock}`);
+            expect(product.availableStock).to.be.at.most(0);
+
+            cy.request({
+                method: 'PUT',
+                url: 'http://localhost:8081/orders/add',
+                headers: { Authorization: `Bearer ${token}` },
+                body: { product: product.id, quantity: 1 },
+                failOnStatusCode: false,
+            }).then((resAdd) => {
+                cy.log(JSON.stringify(resAdd.body));
+                if (resAdd.status === 200) {
+                    const line = resAdd.body.orderLines.find(
+                        (l: any) => l.product.id === product.id
+                    );
+                    orderLineId = line?.id;
+                }
+                expect(resAdd.status).to.not.eq(200);
+            });
+        });
+    });
+
+    // Si l'API a accepté l'ajout, on retire le produit pour ne pas fausser les autres tests
+    afterEach(() => {
+        if (orderLineId) {
+            cy.request({
+                method: 'DELETE',
+                url: `http://localhost:8081/orders/${orderLineId}/delete`,
+                headers: { Authorization: `Bearer ${token}` },
+            });
+        }
+    });
+});
